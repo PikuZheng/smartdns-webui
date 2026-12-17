@@ -434,6 +434,13 @@ function TableQueryLogs(): React.JSX.Element {
           }
         }
 
+        if (filter.id === 'domain_type' || filter.id === 'domain_group') {
+          const supportedModes = ['equals', 'notEquals'];
+          if (supportedModes.includes(filterMode)) {
+            queryParam[`${filter.id}_filter_mode`] = filterMode as string;
+          }
+        }
+
         if (filter.id === 'timestamp') {
           const timerange = filter.value as string[];
           if (timerange.length === 2) {
